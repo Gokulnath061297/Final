@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <div class="title"> 
+    </div>
+    <div class="error"></div>
+
+
+    <script>
+        let Api = "https://fakestoreapi.com/products/"
+
+        fetch(Api)
+        .then((data)=>{
+
+            return data.json()
+
+            
+        })
+
+        .then((jsdata)=>{
+            // console.log(jsdata);
+            jsdata.forEach((c,i,t)=>{
+                console.log(c);
+                let title= document.querySelector(".title")
+
+                let all=document.createElement("div")
+                
+                // all.innerHTML = `<h1>${c.title}</h1>
+                // <img src=${c.image}/>`
+
+                all.innerHTML = `<h1>${c.title}</h1>
+                <img src="${c.image}" width="150"/>`
+
+                title.append(all)
+            })
+            
+        })
+
+        .catch((error1)=>{
+
+            let errorDiv = document.querySelector(".error2")
+            console.log(error1);
+
+            if (errorDiv) {
+                let allError = document.createElement("div")
+                allError.innerHTML = `<h2>${error1}</h2>`
+                errorDiv.append(allError)
+            }
+
+        })
+    </script>
+</body>
+</html>
